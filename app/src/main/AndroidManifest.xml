@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Internet is required by the Google Maps SDK to download map tiles. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- GPS based location detection services. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- The app also works on devices without a GPS chip (falls back to network location). -->
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+
+    <application
+        android:name=".CityGuideApp"
+        android:allowBackup="true"
+        android:icon="@drawable/ic_app_logo"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.CityGuide">
+
+        <!-- Google Maps SDK key, injected from local.properties at build time. -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${MAPS_API_KEY}" />
+
+        <!-- Login / Registration screen (launcher activity). -->
+        <activity
+            android:name=".ui.auth.AuthActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Hosts ExploreMapFragment, SavedPlacesFragment and ProfileFragment. -->
+        <activity android:name=".ui.main.MainActivity" />
+
+        <!-- Venue / Event details with reviews. -->
+        <activity
+            android:name=".ui.detail.PlaceDetailActivity"
+            android:parentActivityName=".ui.main.MainActivity" />
+
+        <!-- Add new venue / event with map location picker. -->
+        <activity
+            android:name=".ui.add.AddPlaceActivity"
+            android:windowSoftInputMode="adjustResize" />
+    </application>
+</manifest>
